@@ -1,0 +1,76 @@
+{
+    "name": "coquibot/coqui-toolkit-space-manager",
+    "description": "Coqui Space toolkit — discover, install, and manage skills and toolkits from coqui.space",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Carmelo Santana"
+        }
+    ],
+    "keywords": [
+        "php-agents",
+        "coqui",
+        "coqui-space",
+        "toolkit",
+        "skills",
+        "package-manager"
+    ],
+    "require": {
+        "php": "^8.4",
+        "ext-json": "*",
+        "ext-zip": "*",
+        "symfony/http-client": "^7.0"
+    },
+    "require-dev": {
+        "carmelosantana/php-agents": "^0.7",
+        "pestphp/pest": "^3.0",
+        "phpstan/phpstan": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "CoquiBot\\Toolkits\\SpaceManager\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CoquiBot\\Toolkits\\SpaceManager\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse"
+    },
+    "extra": {
+        "php-agents": {
+            "toolkits": [
+                "CoquiBot\\Toolkits\\SpaceManager\\SpaceManagerToolkit"
+            ],
+            "description": "Coqui Space discovery and lifecycle management — browse, install, update, and manage skills and toolkits from coqui.space",
+            "credentials": {
+                "COQUI_SPACE_USERNAME": "WordPress username on coqui.space — required for starring and authenticated features",
+                "COQUI_SPACE_APP_PASSWORD": "WordPress Application Password for coqui.space — generate at coqui.space under Users > Profile > Application Passwords",
+                "COQUI_SPACE_URL": {
+                    "description": "Override Coqui Space API base URL (default: https://coqui.space/wp-json/coqui/v1)",
+                    "optional": true
+                }
+            },
+            "gated": {
+                "space_install": ["*"],
+                "space_update": ["*"],
+                "space_remove": [{"purge": true}],
+                "space_disable": ["*"],
+                "space_enable": ["*"]
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
